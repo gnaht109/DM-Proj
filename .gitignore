@@ -1,0 +1,19 @@
+# Java / Maven
+target/
+*.class
+*.jar
+# Python
+__pycache__/
+*.pyc
+.venv/
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+# Generated models (regenerate by running the program)
+DECISIONTREE
+
+out/
+test_output/
+test_charts/
