@@ -1,0 +1,1003 @@
+=== STEP 2: BASELINE J48 (DECISION TREE) EVALUATION ===
+Train file       : D:\Weka data set\Workspace\group project\step1\datasets\heart_disease_train.arff (8000 rows)
+Test file        : D:\Weka data set\Workspace\group project\step1\datasets\heart_disease_test.arff (2000 rows)
+Saved model      : D:\Weka data set\Workspace\group project\step2_memberB\models\DECISIONTREE.model (+ DECISIONTREE)
+Build runtime    : 256.04 ms
+Predict runtime  : 7.69 ms
+
+--- Test Set Summary ---
+
+Correctly Classified Instances        1460               73      %
+Incorrectly Classified Instances       540               27      %
+Kappa statistic                         -0.0082
+Mean absolute error                      0.327 
+Root mean squared error                  0.4798
+Relative absolute error                102.1656 %
+Root relative squared error            119.9478 %
+Total Number of Instances             2000     
+
+--- Detailed Accuracy By Class ---
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.886    0.893    0.799      0.886    0.840      -0.009   0.501     0.804     No
+                 0.108    0.114    0.190      0.108    0.137      -0.009   0.501     0.202     Yes
+Weighted Avg.    0.730    0.737    0.677      0.730    0.699      -0.009   0.501     0.683     
+
+--- Confusion Matrix ---
+
+    a    b   <-- classified as
+ 1417  183 |    a = No
+  357   43 |    b = Yes
+
+--- Model Structure Summary ---
+J48 pruned tree
+------------------
+
+Stress Level = Low
+|   Blood Pressure <= 176
+|   |   Gender = Male: No (1266.0/216.0)
+|   |   Gender = Female
+|   |   |   Sugar Consumption = Low
+|   |   |   |   Sleep Hours <= 4.352323
+|   |   |   |   |   Age <= 70
+|   |   |   |   |   |   CRP Level <= 1.472719: No (3.0)
+|   |   |   |   |   |   CRP Level > 1.472719
+|   |   |   |   |   |   |   Diabetes = No
+|   |   |   |   |   |   |   |   CRP Level <= 11.016517: Yes (7.0/1.0)
+|   |   |   |   |   |   |   |   CRP Level > 11.016517: No (2.0)
+|   |   |   |   |   |   |   Diabetes = Yes: Yes (7.0)
+|   |   |   |   |   Age > 70: No (3.0)
+|   |   |   |   Sleep Hours > 4.352323
+|   |   |   |   |   Alcohol Consumption = None: No (116.0/16.0)
+|   |   |   |   |   Alcohol Consumption = Low
+|   |   |   |   |   |   Homocysteine Level <= 10.427596: No (39.0/2.0)
+|   |   |   |   |   |   Homocysteine Level > 10.427596
+|   |   |   |   |   |   |   Fasting Blood Sugar <= 140
+|   |   |   |   |   |   |   |   High Blood Pressure = No
+|   |   |   |   |   |   |   |   |   Age <= 50
+|   |   |   |   |   |   |   |   |   |   High LDL Cholesterol = No
+|   |   |   |   |   |   |   |   |   |   |   Smoking = No: No (2.0)
+|   |   |   |   |   |   |   |   |   |   |   Smoking = Yes
+|   |   |   |   |   |   |   |   |   |   |   |   Triglyceride Level <= 162: No (2.0)
+|   |   |   |   |   |   |   |   |   |   |   |   Triglyceride Level > 162: Yes (2.0)
+|   |   |   |   |   |   |   |   |   |   High LDL Cholesterol = Yes: Yes (4.0)
+|   |   |   |   |   |   |   |   |   Age > 50: No (6.0)
+|   |   |   |   |   |   |   |   High Blood Pressure = Yes: No (24.0/2.0)
+|   |   |   |   |   |   |   Fasting Blood Sugar > 140
+|   |   |   |   |   |   |   |   Low HDL Cholesterol = No
+|   |   |   |   |   |   |   |   |   Fasting Blood Sugar <= 157
+|   |   |   |   |   |   |   |   |   |   Family Heart Disease = No: Yes (4.0)
+|   |   |   |   |   |   |   |   |   |   Family Heart Disease = Yes
+|   |   |   |   |   |   |   |   |   |   |   Age <= 61: No (2.0)
+|   |   |   |   |   |   |   |   |   |   |   Age > 61: Yes (2.0)
+|   |   |   |   |   |   |   |   |   Fasting Blood Sugar > 157: No (3.0)
+|   |   |   |   |   |   |   |   Low HDL Cholesterol = Yes: Yes (3.0)
+|   |   |   |   |   Alcohol Consumption = Medium: No (109.0/11.0)
+|   |   |   |   |   Alcohol Consumption = High
+|   |   |   |   |   |   Low HDL Cholesterol = No
+|   |   |   |   |   |   |   High LDL Cholesterol = No: No (19.0)
+|   |   |   |   |   |   |   High LDL Cholesterol = Yes
+|   |   |   |   |   |   |   |   CRP Level <= 13.821211
+|   |   |   |   |   |   |   |   |   Cholesterol Level <= 168: Yes (2.0)
+|   |   |   |   |   |   |   |   |   Cholesterol Level > 168
+|   |   |   |   |   |   |   |   |   |   Homocysteine Level <= 17.696922: No (15.0)
+|   |   |   |   |   |   |   |   |   |   Homocysteine Level > 17.696922
+|   |   |   |   |   |   |   |   |   |   |   Blood Pressure <= 160: No (2.0)
+|   |   |   |   |   |   |   |   |   |   |   Blood Pressure > 160: Yes (2.0)
+|   |   |   |   |   |   |   |   CRP Level > 13.821211: Yes (3.0)
+|   |   |   |   |   |   Low HDL Cholesterol = Yes
+|   |   |   |   |   |   |   Family Heart Disease = No
+|   |   |   |   |   |   |   |   BMI <= 20.289969: Yes (2.0)
+|   |   |   |   |   |   |   |   BMI > 20.289969: No (17.0/1.0)
+|   |   |   |   |   |   |   Family Heart Disease = Yes
+|   |   |   |   |   |   |   |   Fasting Blood Sugar <= 130
+|   |   |   |   |   |   |   |   |   High LDL Cholesterol = No
+|   |   |   |   |   |   |   |   |   |   Blood Pressure <= 172: Yes (8.0)
+|   |   |   |   |   |   |   |   |   |   Blood Pressure > 172: No (2.0)
+|   |   |   |   |   |   |   |   |   High LDL Cholesterol = Yes
+|   |   |   |   |   |   |   |   |   |   Age <= 25: Yes (2.0)
+|   |   |   |   |   |   |   |   |   |   Age > 25: No (6.0)
+|   |   |   |   |   |   |   |   Fasting Blood Sugar > 130: No (11.0)
+|   |   |   Sugar Consumption = Medium
+|   |   |   |   Age <= 58: No (274.0/48.0)
+|   |   |   |   Age > 58
+|   |   |   |   |   Diabetes = No
+|   |   |   |   |   |   High LDL Cholesterol = No
+|   |   |   |   |   |   |   Exercise Habits = Low
+|   |   |   |   |   |   |   |   Triglyceride Level <= 316
+|   |   |   |   |   |   |   |   |   Low HDL Cholesterol = No: No (4.0)
+|   |   |   |   |   |   |   |   |   Low HDL Cholesterol = Yes
+|   |   |   |   |   |   |   |   |   |   Triglyceride Level <= 225: Yes (3.0)
+|   |   |   |   |   |   |   |   |   |   Triglyceride Level > 225: No (2.0)
+|   |   |   |   |   |   |   |   Triglyceride Level > 316: Yes (6.0)
+|   |   |   |   |   |   |   Exercise Habits = Medium: No (11.0/1.0)
+|   |   |   |   |   |   |   Exercise Habits = High: No (11.0/3.0)
+|   |   |   |   |   |   High LDL Cholesterol = Yes
+|   |   |   |   |   |   |   Exercise Habits = Low: No (15.0)
+|   |   |   |   |   |   |   Exercise Habits = Medium
+|   |   |   |   |   |   |   |   Age <= 70: No (9.0/1.0)
+|   |   |   |   |   |   |   |   Age > 70: Yes (7.0/1.0)
+|   |   |   |   |   |   |   Exercise Habits = High
+|   |   |   |   |   |   |   |   Homocysteine Level <= 18.531446: No (8.0)
+|   |   |   |   |   |   |   |   Homocysteine Level > 18.531446: Yes (2.0)
+|   |   |   |   |   Diabetes = Yes
+|   |   |   |   |   |   Alcohol Consumption = None
+|   |   |   |   |   |   |   High LDL Cholesterol = No: No (10.0/1.0)
+|   |   |   |   |   |   |   High LDL Cholesterol = Yes
+|   |   |   |   |   |   |   |   CRP Level <= 7.406894: No (6.0)
+|   |   |   |   |   |   |   |   CRP Level > 7.406894: Yes (4.0)
+|   |   |   |   |   |   Alcohol Consumption = Low
+|   |   |   |   |   |   |   Smoking = No: No (8.0/1.0)
+|   |   |   |   |   |   |   Smoking = Yes: Yes (7.0/1.0)
+|   |   |   |   |   |   Alcohol Consumption = Medium
+|   |   |   |   |   |   |   Exercise Habits = Low: No (4.0)
+|   |   |   |   |   |   |   Exercise Habits = Medium: Yes (3.0/1.0)
+|   |   |   |   |   |   |   Exercise Habits = High
+|   |   |   |   |   |   |   |   Fasting Blood Sugar <= 112: Yes (2.0)
+|   |   |   |   |   |   |   |   Fasting Blood Sugar > 112: No (3.0)
+|   |   |   |   |   |   Alcohol Consumption = High
+|   |   |   |   |   |   |   Homocysteine Level <= 10.595264: Yes (6.0)
+|   |   |   |   |   |   |   Homocysteine Level > 10.595264
+|   |   |   |   |   |   |   |   BMI <= 26.212769: Yes (3.0/1.0)
+|   |   |   |   |   |   |   |   BMI > 26.212769: No (3.0)
+|   |   |   Sugar Consumption = High
+|   |   |   |   Alcohol Consumption = None
+|   |   |   |   |   High LDL Cholesterol = No: No (60.0/4.0)
+|   |   |   |   |   High LDL Cholesterol = Yes
+|   |   |   |   |   |   Homocysteine Level <= 16.032991
+|   |   |   |   |   |   |   Exercise Habits = Low
+|   |   |   |   |   |   |   |   BMI <= 35.949971
+|   |   |   |   |   |   |   |   |   Family Heart Disease = No
+|   |   |   |   |   |   |   |   |   |   BMI <= 26.590067: Yes (2.0)
+|   |   |   |   |   |   |   |   |   |   BMI > 26.590067: No (3.0)
+|   |   |   |   |   |   |   |   |   Family Heart Disease = Yes: No (4.0)
+|   |   |   |   |   |   |   |   BMI > 35.949971: Yes (4.0)
+|   |   |   |   |   |   |   Exercise Habits = Medium: No (7.0/1.0)
+|   |   |   |   |   |   |   Exercise Habits = High
+|   |   |   |   |   |   |   |   Low HDL Cholesterol = No
+|   |   |   |   |   |   |   |   |   Sleep Hours <= 5.696541: Yes (3.0/1.0)
+|   |   |   |   |   |   |   |   |   Sleep Hours > 5.696541: No (5.0)
+|   |   |   |   |   |   |   |   Low HDL Cholesterol = Yes
+|   |   |   |   |   |   |   |   |   Triglyceride Level <= 213: No (4.0)
+|   |   |   |   |   |   |   |   |   Triglyceride Level > 213: Yes (5.0)
+|   |   |   |   |   |   Homocysteine Level > 16.032991: No (15.0)
+|   |   |   |   Alcohol Consumption = Low
+|   |   |   |   |   Smoking = No: No (41.0/4.0)
+|   |   |   |   |   Smoking = Yes
+|   |   |   |   |   |   Exercise Habits = Low
+|   |   |   |   |   |   |   High LDL Cholesterol = No: No (8.0)
+|   |   |   |   |   |   |   High LDL Cholesterol = Yes
+|   |   |   |   |   |   |   |   Fasting Blood Sugar <= 134: No (7.0)
+|   |   |   |   |   |   |   |   Fasting Blood Sugar > 134: Yes (5.0/1.0)
+|   |   |   |   |   |   Exercise Habits = Medium
+|   |   |   |   |   |   |   Homocysteine Level <= 13.622429
+|   |   |   |   |   |   |   |   Low HDL Cholesterol = No
+|   |   |   |   |   |   |   |   |   Age <= 24: Yes (2.0)
+|   |   |   |   |   |   |   |   |   Age > 24: No (2.0)
+|   |   |   |   |   |   |   |   Low HDL Cholesterol = Yes: Yes (5.0)
+|   |   |   |   |   |   |   Homocysteine Level > 13.622429: No (6.0)
+|   |   |   |   |   |   Exercise Habits = High
+|   |   |   |   |   |   |   BMI <= 21.815032: Yes (2.0)
+|   |   |   |   |   |   |   BMI > 21.815032: No (14.0)
+|   |   |   |   Alcohol Consumption = Medium: No (84.0/23.0)
+|   |   |   |   Alcohol Consumption = High
+|   |   |   |   |   Smoking = No
+|   |   |   |   |   |   Triglyceride Level <= 373
+|   |   |   |   |   |   |   Diabetes = No
+|   |   |   |   |   |   |   |   Family Heart Disease = No
+|   |   |   |   |   |   |   |   |   Blood Pressure <= 127: Yes (2.0)
+|   |   |   |   |   |   |   |   |   Blood Pressure > 127
+|   |   |   |   |   |   |   |   |   |   Blood Pressure <= 162: No (8.0)
+|   |   |   |   |   |   |   |   |   |   Blood Pressure > 162: Yes (3.0/1.0)
+|   |   |   |   |   |   |   |   Family Heart Disease = Yes: No (13.0)
+|   |   |   |   |   |   |   Diabetes = Yes
+|   |   |   |   |   |   |   |   Fasting Blood Sugar <= 141
+|   |   |   |   |   |   |   |   |   Low HDL Cholesterol = No
+|   |   |   |   |   |   |   |   |   |   BMI <= 31.616395: No (6.0)
+|   |   |   |   |   |   |   |   |   |   BMI > 31.616395: Yes (5.0/1.0)
+|   |   |   |   |   |   |   |   |   Low HDL Cholesterol = Yes: No (5.0)
+|   |   |   |   |   |   |   |   Fasting Blood Sugar > 141: Yes (3.0)
+|   |   |   |   |   |   Triglyceride Level > 373: Yes (4.0)
+|   |   |   |   |   Smoking = Yes
+|   |   |   |   |   |   Exercise Habits = Low: No (22.0/3.0)
+|   |   |   |   |   |   Exercise Habits = Medium: No (17.0/1.0)
+|   |   |   |   |   |   Exercise Habits = High
+|   |   |   |   |   |   |   Diabetes = No
+|   |   |   |   |   |   |   |   Fasting Blood Sugar <= 129: Yes (6.0/1.0)
+|   |   |   |   |   |   |   |   Fasting Blood Sugar > 129: No (3.0)
+|   |   |   |   |   |   |   Diabetes = Yes
+|   |   |   |   |   |   |   |   BMI <= 34.121887: No (13.0)
+|   |   |   |   |   |   |   |   BMI > 34.121887: Yes (2.0)
+|   Blood Pressure > 176: No (159.0/15.0)
+Stress Level = Medium
+|   Diabetes = No
+|   |   Sugar Consumption = Low
+|   |   |   High Blood Pressure = No
+|   |   |   |   Alcohol Consumption = None
+|   |   |   |   |   Family Heart Disease = No
+|   |   |   |   |   |   Homocysteine Level <= 16.026658
+|   |   |   |   |   |   |   Gender = Male
+|   |   |   |   |   |   |   |   Homocysteine Level <= 7.645795: No (2.0)
+|   |   |   |   |   |   |   |   Homocysteine Level > 7.645795: Yes (4.0)
+|   |   |   |   |   |   |   Gender = Female
+|   |   |   |   |   |   |   |   Exercise Habits = Low
+|   |   |   |   |   |   |   |   |   Sleep Hours <= 8.04875: Yes (3.0)
+|   |   |   |   |   |   |   |   |   Sleep Hours > 8.04875: No (2.0)
+|   |   |   |   |   |   |   |   Exercise Habits = Medium
+|   |   |   |   |   |   |   |   |   Low HDL Cholesterol = No: No (4.0)
+|   |   |   |   |   |   |   |   |   Low HDL Cholesterol = Yes: Yes (2.0)
+|   |   |   |   |   |   |   |   Exercise Habits = High: No (1.0)
+|   |   |   |   |   |   Homocysteine Level > 16.026658: No (8.0)
+|   |   |   |   |   Family Heart Disease = Yes
+|   |   |   |   |   |   CRP Level <= 9.731797: No (24.0)
+|   |   |   |   |   |   CRP Level > 9.731797
+|   |   |   |   |   |   |   Low HDL Cholesterol = No
+|   |   |   |   |   |   |   |   Cholesterol Level <= 265: Yes (6.0)
+|   |   |   |   |   |   |   |   Cholesterol Level > 265: No (3.0)
+|   |   |   |   |   |   |   Low HDL Cholesterol = Yes
+|   |   |   |   |   |   |   |   Cholesterol Level <= 245: No (5.0)
+|   |   |   |   |   |   |   |   Cholesterol Level > 245: Yes (3.0)
+|   |   |   |   Alcohol Consumption = Low
+|   |   |   |   |   Exercise Habits = Low
+|   |   |   |   |   |   Smoking = No
+|   |   |   |   |   |   |   BMI <= 37.217569
+|   |   |   |   |   |   |   |   Age <= 42: No (2.0)
+|   |   |   |   |   |   |   |   Age > 42: Yes (4.0)
+|   |   |   |   |   |   |   BMI > 37.217569: No (3.0)
+|   |   |   |   |   |   Smoking = Yes: No (10.0/1.0)
+|   |   |   |   |   Exercise Habits = Medium
+|   |   |   |   |   |   Triglyceride Level <= 263: Yes (4.0/1.0)
+|   |   |   |   |   |   Triglyceride Level > 263: No (9.0)
+|   |   |   |   |   Exercise Habits = High
+|   |   |   |   |   |   Sleep Hours <= 4.605956
+|   |   |   |   |   |   |   Blood Pressure <= 133: Yes (2.0)
+|   |   |   |   |   |   |   Blood Pressure > 133: No (2.0)
+|   |   |   |   |   |   Sleep Hours > 4.605956: No (21.0)
+|   |   |   |   Alcohol Consumption = Medium
+|   |   |   |   |   Exercise Habits = Low
+|   |   |   |   |   |   Smoking = No: Yes (4.0/1.0)
+|   |   |   |   |   |   Smoking = Yes
+|   |   |   |   |   |   |   Triglyceride Level <= 379: No (12.0/1.0)
+|   |   |   |   |   |   |   Triglyceride Level > 379: Yes (2.0)
+|   |   |   |   |   Exercise Habits = Medium
+|   |   |   |   |   |   Blood Pressure <= 154
+|   |   |   |   |   |   |   Sleep Hours <= 6.723509: Yes (3.0)
+|   |   |   |   |   |   |   Sleep Hours > 6.723509
+|   |   |   |   |   |   |   |   Fasting Blood Sugar <= 123: Yes (3.0/1.0)
+|   |   |   |   |   |   |   |   Fasting Blood Sugar > 123: No (6.0)
+|   |   |   |   |   |   Blood Pressure > 154: No (11.0)
+|   |   |   |   |   Exercise Habits = High
+|   |   |   |   |   |   Smoking = No
+|   |   |   |   |   |   |   CRP Level <= 12.02539: No (8.0)
+|   |   |   |   |   |   |   CRP Level > 12.02539: Yes (2.0)
+|   |   |   |   |   |   Smoking = Yes
+|   |   |   |   |   |   |   Cholesterol Level <= 202: No (3.0)
+|   |   |   |   |   |   |   Cholesterol Level > 202: Yes (5.0/1.0)
+|   |   |   |   Alcohol Consumption = High: No (56.0/10.0)
+|   |   |   High Blood Pressure = Yes
+|   |   |   |   Low HDL Cholesterol = No
+|   |   |   |   |   Gender = Male
+|   |   |   |   |   |   Exercise Habits = Low: No (16.0/2.0)
+|   |   |   |   |   |   Exercise Habits = Medium
+|   |   |   |   |   |   |   Alcohol Consumption = None
+|   |   |   |   |   |   |   |   Smoking = No: Yes (2.0)
+|   |   |   |   |   |   |   |   Smoking = Yes: No (3.0)
+|   |   |   |   |   |   |   Alcohol Consumption = Low: No (5.0)
+|   |   |   |   |   |   |   Alcohol Consumption = Medium: No (3.0/1.0)
+|   |   |   |   |   |   |   Alcohol Consumption = High: Yes (2.0)
+|   |   |   |   |   |   Exercise Habits = High
+|   |   |   |   |   |   |   Homocysteine Level <= 8.332649: Yes (4.0)
+|   |   |   |   |   |   |   Homocysteine Level > 8.332649
+|   |   |   |   |   |   |   |   Triglyceride Level <= 148: Yes (2.0)
+|   |   |   |   |   |   |   |   Triglyceride Level > 148: No (9.0)
+|   |   |   |   |   Gender = Female
+|   |   |   |   |   |   High LDL Cholesterol = No
+|   |   |   |   |   |   |   Family Heart Disease = No
+|   |   |   |   |   |   |   |   Smoking = No
+|   |   |   |   |   |   |   |   |   CRP Level <= 3.896623: Yes (3.0/1.0)
+|   |   |   |   |   |   |   |   |   CRP Level > 3.896623: No (6.0/1.0)
+|   |   |   |   |   |   |   |   Smoking = Yes: Yes (3.0)
+|   |   |   |   |   |   |   Family Heart Disease = Yes: No (14.0/2.0)
+|   |   |   |   |   |   High LDL Cholesterol = Yes
+|   |   |   |   |   |   |   BMI <= 22.344564: No (6.0)
+|   |   |   |   |   |   |   BMI > 22.344564
+|   |   |   |   |   |   |   |   BMI <= 27.691598: Yes (6.0)
+|   |   |   |   |   |   |   |   BMI > 27.691598
+|   |   |   |   |   |   |   |   |   Exercise Habits = Low: No (4.0)
+|   |   |   |   |   |   |   |   |   Exercise Habits = Medium
+|   |   |   |   |   |   |   |   |   |   Sleep Hours <= 7.102782: Yes (3.0)
+|   |   |   |   |   |   |   |   |   |   Sleep Hours > 7.102782: No (3.0)
+|   |   |   |   |   |   |   |   |   Exercise Habits = High
+|   |   |   |   |   |   |   |   |   |   Homocysteine Level <= 10.371364: No (2.0)
+|   |   |   |   |   |   |   |   |   |   Homocysteine Level > 10.371364: Yes (5.0)
+|   |   |   |   Low HDL Cholesterol = Yes: No (141.0/34.0)
+|   |   Sugar Consumption = Medium
+|   |   |   Alcohol Consumption = None: No (118.0/20.0)
+|   |   |   Alcohol Consumption = Low
+|   |   |   |   Exercise Habits = Low
+|   |   |   |   |   Cholesterol Level <= 224.99699: No (15.0/1.0)
+|   |   |   |   |   Cholesterol Level > 224.99699
+|   |   |   |   |   |   Triglyceride Level <= 264
+|   |   |   |   |   |   |   High Blood Pressure = No: No (7.0/1.0)
+|   |   |   |   |   |   |   High Blood Pressure = Yes
+|   |   |   |   |   |   |   |   Homocysteine Level <= 14.542512: Yes (3.0)
+|   |   |   |   |   |   |   |   Homocysteine Level > 14.542512: No (4.0)
+|   |   |   |   |   |   Triglyceride Level > 264: Yes (7.0)
+|   |   |   |   Exercise Habits = Medium
+|   |   |   |   |   CRP Level <= 4.32178
+|   |   |   |   |   |   CRP Level <= 1.893059: No (3.0)
+|   |   |   |   |   |   CRP Level > 1.893059: Yes (5.0/1.0)
+|   |   |   |   |   CRP Level > 4.32178: No (22.0)
+|   |   |   |   Exercise Habits = High
+|   |   |   |   |   Triglyceride Level <= 282
+|   |   |   |   |   |   Low HDL Cholesterol = No
+|   |   |   |   |   |   |   Sleep Hours <= 9.870118
+|   |   |   |   |   |   |   |   Sleep Hours <= 5.036368: Yes (3.0/1.0)
+|   |   |   |   |   |   |   |   Sleep Hours > 5.036368: No (11.0)
+|   |   |   |   |   |   |   Sleep Hours > 9.870118: Yes (2.0)
+|   |   |   |   |   |   Low HDL Cholesterol = Yes: Yes (5.0/1.0)
+|   |   |   |   |   Triglyceride Level > 282: No (11.0)
+|   |   |   Alcohol Consumption = Medium
+|   |   |   |   Smoking = No: No (56.0/5.0)
+|   |   |   |   Smoking = Yes
+|   |   |   |   |   CRP Level <= 4.36607: No (15.0)
+|   |   |   |   |   CRP Level > 4.36607
+|   |   |   |   |   |   Family Heart Disease = No
+|   |   |   |   |   |   |   Sleep Hours <= 4.501782: Yes (3.0)
+|   |   |   |   |   |   |   Sleep Hours > 4.501782
+|   |   |   |   |   |   |   |   High Blood Pressure = No: No (6.0)
+|   |   |   |   |   |   |   |   High Blood Pressure = Yes
+|   |   |   |   |   |   |   |   |   CRP Level <= 7.119798: Yes (2.0)
+|   |   |   |   |   |   |   |   |   CRP Level > 7.119798: No (14.0/1.0)
+|   |   |   |   |   |   Family Heart Disease = Yes
+|   |   |   |   |   |   |   Age <= 24: Yes (4.0)
+|   |   |   |   |   |   |   Age > 24
+|   |   |   |   |   |   |   |   Blood Pressure <= 151: Yes (4.0/1.0)
+|   |   |   |   |   |   |   |   Blood Pressure > 151: No (10.0)
+|   |   |   Alcohol Consumption = High
+|   |   |   |   Cholesterol Level <= 172: No (20.0)
+|   |   |   |   Cholesterol Level > 172
+|   |   |   |   |   Gender = Male
+|   |   |   |   |   |   Smoking = No
+|   |   |   |   |   |   |   Low HDL Cholesterol = No
+|   |   |   |   |   |   |   |   CRP Level <= 6.39662: Yes (6.0/1.0)
+|   |   |   |   |   |   |   |   CRP Level > 6.39662: No (7.0/1.0)
+|   |   |   |   |   |   |   Low HDL Cholesterol = Yes: No (10.0/1.0)
+|   |   |   |   |   |   Smoking = Yes
+|   |   |   |   |   |   |   Sleep Hours <= 7.543094: No (14.0/1.0)
+|   |   |   |   |   |   |   Sleep Hours > 7.543094
+|   |   |   |   |   |   |   |   Age <= 39
+|   |   |   |   |   |   |   |   |   High LDL Cholesterol = No: No (2.0)
+|   |   |   |   |   |   |   |   |   High LDL Cholesterol = Yes
+|   |   |   |   |   |   |   |   |   |   BMI <= 21.531667: No (2.0)
+|   |   |   |   |   |   |   |   |   |   BMI > 21.531667: Yes (3.0)
+|   |   |   |   |   |   |   |   Age > 39: Yes (8.0)
+|   |   |   |   |   Gender = Female
+|   |   |   |   |   |   High LDL Cholesterol = No
+|   |   |   |   |   |   |   Smoking = No
+|   |   |   |   |   |   |   |   BMI <= 26.362262: No (6.0/1.0)
+|   |   |   |   |   |   |   |   BMI > 26.362262: Yes (6.0/1.0)
+|   |   |   |   |   |   |   Smoking = Yes
+|   |   |   |   |   |   |   |   CRP Level <= 2.517004: Yes (3.0)
+|   |   |   |   |   |   |   |   CRP Level > 2.517004: No (15.0/1.0)
+|   |   |   |   |   |   High LDL Cholesterol = Yes
+|   |   |   |   |   |   |   Triglyceride Level <= 313: No (18.0)
+|   |   |   |   |   |   |   Triglyceride Level > 313
+|   |   |   |   |   |   |   |   Smoking = No: Yes (3.0)
+|   |   |   |   |   |   |   |   Smoking = Yes: No (2.0)
+|   |   Sugar Consumption = High
+|   |   |   Alcohol Consumption = None: No (132.0/19.0)
+|   |   |   Alcohol Consumption = Low
+|   |   |   |   Low HDL Cholesterol = No: No (73.0/12.0)
+|   |   |   |   Low HDL Cholesterol = Yes
+|   |   |   |   |   High Blood Pressure = No
+|   |   |   |   |   |   Exercise Habits = Low
+|   |   |   |   |   |   |   Age <= 52
+|   |   |   |   |   |   |   |   Smoking = No
+|   |   |   |   |   |   |   |   |   Fasting Blood Sugar <= 96: No (2.0)
+|   |   |   |   |   |   |   |   |   Fasting Blood Sugar > 96: Yes (3.0)
+|   |   |   |   |   |   |   |   Smoking = Yes: No (3.0)
+|   |   |   |   |   |   |   Age > 52: Yes (5.0)
+|   |   |   |   |   |   Exercise Habits = Medium
+|   |   |   |   |   |   |   Age <= 61: No (2.0)
+|   |   |   |   |   |   |   Age > 61: Yes (4.0/1.0)
+|   |   |   |   |   |   Exercise Habits = High
+|   |   |   |   |   |   |   Triglyceride Level <= 154: Yes (3.0)
+|   |   |   |   |   |   |   Triglyceride Level > 154: No (7.0/1.0)
+|   |   |   |   |   High Blood Pressure = Yes
+|   |   |   |   |   |   Cholesterol Level <= 276: No (27.0/4.0)
+|   |   |   |   |   |   Cholesterol Level > 276: Yes (3.0)
+|   |   |   Alcohol Consumption = Medium
+|   |   |   |   Exercise Habits = Low
+|   |   |   |   |   Family Heart Disease = No
+|   |   |   |   |   |   High LDL Cholesterol = No
+|   |   |   |   |   |   |   BMI <= 21.793074: Yes (2.0)
+|   |   |   |   |   |   |   BMI > 21.793074: No (7.0/1.0)
+|   |   |   |   |   |   High LDL Cholesterol = Yes
+|   |   |   |   |   |   |   Cholesterol Level <= 168: Yes (4.0)
+|   |   |   |   |   |   |   Cholesterol Level > 168
+|   |   |   |   |   |   |   |   Smoking = No
+|   |   |   |   |   |   |   |   |   Fasting Blood Sugar <= 133: Yes (2.0)
+|   |   |   |   |   |   |   |   |   Fasting Blood Sugar > 133: No (3.0)
+|   |   |   |   |   |   |   |   Smoking = Yes: No (3.0)
+|   |   |   |   |   Family Heart Disease = Yes
+|   |   |   |   |   |   High LDL Cholesterol = No
+|   |   |   |   |   |   |   CRP Level <= 2.35513: No (5.0)
+|   |   |   |   |   |   |   CRP Level > 2.35513
+|   |   |   |   |   |   |   |   High Blood Pressure = No: No (3.0/1.0)
+|   |   |   |   |   |   |   |   High Blood Pressure = Yes: Yes (3.0)
+|   |   |   |   |   |   High LDL Cholesterol = Yes: No (9.0)
+|   |   |   |   Exercise Habits = Medium: No (35.0/5.0)
+|   |   |   |   Exercise Habits = High
+|   |   |   |   |   Family Heart Disease = No: No (19.0/2.0)
+|   |   |   |   |   Family Heart Disease = Yes
+|   |   |   |   |   |   High LDL Cholesterol = No: No (9.0/1.0)
+|   |   |   |   |   |   High LDL Cholesterol = Yes
+|   |   |   |   |   |   |   Smoking = No
+|   |   |   |   |   |   |   |   Sleep Hours <= 6.862477: Yes (3.0)
+|   |   |   |   |   |   |   |   Sleep Hours > 6.862477: No (3.0)
+|   |   |   |   |   |   |   Smoking = Yes: Yes (4.0)
+|   |   |   Alcohol Consumption = High
+|   |   |   |   Sleep Hours <= 5.133107: No (26.0/1.0)
+|   |   |   |   Sleep Hours > 5.133107
+|   |   |   |   |   High LDL Cholesterol = No
+|   |   |   |   |   |   Cholesterol Level <= 217
+|   |   |   |   |   |   |   High Blood Pressure = No
+|   |   |   |   |   |   |   |   Homocysteine Level <= 12.031582
+|   |   |   |   |   |   |   |   |   Homocysteine Level <= 7.133718: No (2.0)
+|   |   |   |   |   |   |   |   |   Homocysteine Level > 7.133718: Yes (7.0)
+|   |   |   |   |   |   |   |   Homocysteine Level > 12.031582: No (3.0)
+|   |   |   |   |   |   |   High Blood Pressure = Yes
+|   |   |   |   |   |   |   |   Smoking = No
+|   |   |   |   |   |   |   |   |   Exercise Habits = Low: No (0.0)
+|   |   |   |   |   |   |   |   |   Exercise Habits = Medium
+|   |   |   |   |   |   |   |   |   |   Age <= 65: No (4.0)
+|   |   |   |   |   |   |   |   |   |   Age > 65: Yes (2.0)
+|   |   |   |   |   |   |   |   |   Exercise Habits = High: Yes (2.0)
+|   |   |   |   |   |   |   |   Smoking = Yes
+|   |   |   |   |   |   |   |   |   Homocysteine Level <= 5.583205: Yes (2.0)
+|   |   |   |   |   |   |   |   |   Homocysteine Level > 5.583205: No (14.0/1.0)
+|   |   |   |   |   |   Cholesterol Level > 217: No (23.0/1.0)
+|   |   |   |   |   High LDL Cholesterol = Yes
+|   |   |   |   |   |   Low HDL Cholesterol = No
+|   |   |   |   |   |   |   Family Heart Disease = No
+|   |   |   |   |   |   |   |   CRP Level <= 6.59484: Yes (4.0/1.0)
+|   |   |   |   |   |   |   |   CRP Level > 6.59484: No (7.0)
+|   |   |   |   |   |   |   Family Heart Disease = Yes
+|   |   |   |   |   |   |   |   Blood Pressure <= 156: No (4.0/1.0)
+|   |   |   |   |   |   |   |   Blood Pressure > 156: Yes (6.0)
+|   |   |   |   |   |   Low HDL Cholesterol = Yes: No (19.0/5.0)
+|   Diabetes = Yes
+|   |   Gender = Male: No (637.0/119.0)
+|   |   Gender = Female
+|   |   |   Cholesterol Level <= 282
+|   |   |   |   Fasting Blood Sugar <= 148
+|   |   |   |   |   Alcohol Consumption = None
+|   |   |   |   |   |   Sugar Consumption = Low
+|   |   |   |   |   |   |   Low HDL Cholesterol = No
+|   |   |   |   |   |   |   |   High LDL Cholesterol = No: No (10.0)
+|   |   |   |   |   |   |   |   High LDL Cholesterol = Yes
+|   |   |   |   |   |   |   |   |   Age <= 43: No (5.0)
+|   |   |   |   |   |   |   |   |   Age > 43: Yes (5.0/1.0)
+|   |   |   |   |   |   |   Low HDL Cholesterol = Yes
+|   |   |   |   |   |   |   |   Cholesterol Level <= 183: No (6.0)
+|   |   |   |   |   |   |   |   Cholesterol Level > 183
+|   |   |   |   |   |   |   |   |   CRP Level <= 8.429382: Yes (8.0/1.0)
+|   |   |   |   |   |   |   |   |   CRP Level > 8.429382: No (6.0/1.0)
+|   |   |   |   |   |   Sugar Consumption = Medium
+|   |   |   |   |   |   |   High LDL Cholesterol = No
+|   |   |   |   |   |   |   |   Blood Pressure <= 175
+|   |   |   |   |   |   |   |   |   Blood Pressure <= 149
+|   |   |   |   |   |   |   |   |   |   Triglyceride Level <= 138: No (2.0)
+|   |   |   |   |   |   |   |   |   |   Triglyceride Level > 138: Yes (3.0)
+|   |   |   |   |   |   |   |   |   Blood Pressure > 149: No (13.0)
+|   |   |   |   |   |   |   |   Blood Pressure > 175: Yes (2.0)
+|   |   |   |   |   |   |   High LDL Cholesterol = Yes: No (29.0/4.0)
+|   |   |   |   |   |   Sugar Consumption = High
+|   |   |   |   |   |   |   Age <= 37
+|   |   |   |   |   |   |   |   BMI <= 28.998196: Yes (6.0)
+|   |   |   |   |   |   |   |   BMI > 28.998196
+|   |   |   |   |   |   |   |   |   Family Heart Disease = No: No (3.0)
+|   |   |   |   |   |   |   |   |   Family Heart Disease = Yes
+|   |   |   |   |   |   |   |   |   |   Age <= 28: Yes (2.0)
+|   |   |   |   |   |   |   |   |   |   Age > 28: No (4.0/1.0)
+|   |   |   |   |   |   |   Age > 37: No (33.0/4.0)
+|   |   |   |   |   Alcohol Consumption = Low
+|   |   |   |   |   |   Family Heart Disease = No
+|   |   |   |   |   |   |   CRP Level <= 1.604037
+|   |   |   |   |   |   |   |   High LDL Cholesterol = No
+|   |   |   |   |   |   |   |   |   Age <= 49: No (3.0)
+|   |   |   |   |   |   |   |   |   Age > 49: Yes (3.0)
+|   |   |   |   |   |   |   |   High LDL Cholesterol = Yes: Yes (6.0)
+|   |   |   |   |   |   |   CRP Level > 1.604037: No (41.0/7.0)
+|   |   |   |   |   |   Family Heart Disease = Yes: No (59.0/10.0)
+|   |   |   |   |   Alcohol Consumption = Medium
+|   |   |   |   |   |   Exercise Habits = Low
+|   |   |   |   |   |   |   CRP Level <= 4.45004: No (8.0)
+|   |   |   |   |   |   |   CRP Level > 4.45004
+|   |   |   |   |   |   |   |   Fasting Blood Sugar <= 137
+|   |   |   |   |   |   |   |   |   Low HDL Cholesterol = No
+|   |   |   |   |   |   |   |   |   |   Sugar Consumption = Low: No (4.0/1.0)
+|   |   |   |   |   |   |   |   |   |   Sugar Consumption = Medium
+|   |   |   |   |   |   |   |   |   |   |   CRP Level <= 12.115715: No (5.0)
+|   |   |   |   |   |   |   |   |   |   |   CRP Level > 12.115715: Yes (2.0)
+|   |   |   |   |   |   |   |   |   |   Sugar Consumption = High: Yes (3.0)
+|   |   |   |   |   |   |   |   |   Low HDL Cholesterol = Yes
+|   |   |   |   |   |   |   |   |   |   Blood Pressure <= 136: No (2.0)
+|   |   |   |   |   |   |   |   |   |   Blood Pressure > 136: Yes (7.0)
+|   |   |   |   |   |   |   |   Fasting Blood Sugar > 137: No (5.0)
+|   |   |   |   |   |   Exercise Habits = Medium
+|   |   |   |   |   |   |   Cholesterol Level <= 190
+|   |   |   |   |   |   |   |   Age <= 59: Yes (6.0)
+|   |   |   |   |   |   |   |   Age > 59: No (2.0)
+|   |   |   |   |   |   |   Cholesterol Level > 190: No (26.0/2.0)
+|   |   |   |   |   |   Exercise Habits = High: No (43.0/6.0)
+|   |   |   |   |   Alcohol Consumption = High
+|   |   |   |   |   |   Smoking = No
+|   |   |   |   |   |   |   Exercise Habits = Low
+|   |   |   |   |   |   |   |   CRP Level <= 4.950653: No (5.0)
+|   |   |   |   |   |   |   |   CRP Level > 4.950653
+|   |   |   |   |   |   |   |   |   High Blood Pressure = No: Yes (5.0)
+|   |   |   |   |   |   |   |   |   High Blood Pressure = Yes: No (3.0/1.0)
+|   |   |   |   |   |   |   Exercise Habits = Medium
+|   |   |   |   |   |   |   |   Family Heart Disease = No: No (10.0/1.0)
+|   |   |   |   |   |   |   |   Family Heart Disease = Yes
+|   |   |   |   |   |   |   |   |   Blood Pressure <= 153
+|   |   |   |   |   |   |   |   |   |   Blood Pressure <= 137
+|   |   |   |   |   |   |   |   |   |   |   Cholesterol Level <= 210: No (2.0)
+|   |   |   |   |   |   |   |   |   |   |   Cholesterol Level > 210: Yes (2.0)
+|   |   |   |   |   |   |   |   |   |   Blood Pressure > 137: Yes (2.0)
+|   |   |   |   |   |   |   |   |   Blood Pressure > 153: No (5.0)
+|   |   |   |   |   |   |   Exercise Habits = High
+|   |   |   |   |   |   |   |   CRP Level <= 1.283849: Yes (2.0)
+|   |   |   |   |   |   |   |   CRP Level > 1.283849: No (14.0)
+|   |   |   |   |   |   Smoking = Yes
+|   |   |   |   |   |   |   Exercise Habits = Low
+|   |   |   |   |   |   |   |   BMI <= 32.8673: No (14.0/1.0)
+|   |   |   |   |   |   |   |   BMI > 32.8673: Yes (2.0)
+|   |   |   |   |   |   |   Exercise Habits = Medium
+|   |   |   |   |   |   |   |   Age <= 56
+|   |   |   |   |   |   |   |   |   BMI <= 37.427419
+|   |   |   |   |   |   |   |   |   |   Family Heart Disease = No
+|   |   |   |   |   |   |   |   |   |   |   Blood Pressure <= 144: No (5.0)
+|   |   |   |   |   |   |   |   |   |   |   Blood Pressure > 144: Yes (2.0)
+|   |   |   |   |   |   |   |   |   |   Family Heart Disease = Yes: No (8.0)
+|   |   |   |   |   |   |   |   |   BMI > 37.427419: Yes (2.0)
+|   |   |   |   |   |   |   |   Age > 56
+|   |   |   |   |   |   |   |   |   Family Heart Disease = No
+|   |   |   |   |   |   |   |   |   |   Age <= 77: Yes (2.0)
+|   |   |   |   |   |   |   |   |   |   Age > 77: No (2.0)
+|   |   |   |   |   |   |   |   |   Family Heart Disease = Yes: Yes (6.0)
+|   |   |   |   |   |   |   Exercise Habits = High
+|   |   |   |   |   |   |   |   Sugar Consumption = Low
+|   |   |   |   |   |   |   |   |   Sleep Hours <= 5.013111: No (3.0)
+|   |   |   |   |   |   |   |   |   Sleep Hours > 5.013111: Yes (7.0)
+|   |   |   |   |   |   |   |   Sugar Consumption = Medium
+|   |   |   |   |   |   |   |   |   Low HDL Cholesterol = No
+|   |   |   |   |   |   |   |   |   |   Age <= 57: Yes (2.0)
+|   |   |   |   |   |   |   |   |   |   Age > 57: No (2.0)
+|   |   |   |   |   |   |   |   |   Low HDL Cholesterol = Yes: No (3.0)
+|   |   |   |   |   |   |   |   Sugar Consumption = High
+|   |   |   |   |   |   |   |   |   High Blood Pressure = No
+|   |   |   |   |   |   |   |   |   |   Age <= 70: No (3.0)
+|   |   |   |   |   |   |   |   |   |   Age > 70: Yes (2.0)
+|   |   |   |   |   |   |   |   |   High Blood Pressure = Yes: No (5.0)
+|   |   |   |   Fasting Blood Sugar > 148
+|   |   |   |   |   Age <= 24
+|   |   |   |   |   |   Blood Pressure <= 157: Yes (4.0)
+|   |   |   |   |   |   Blood Pressure > 157: No (4.0)
+|   |   |   |   |   Age > 24: No (70.0/3.0)
+|   |   |   Cholesterol Level > 282: No (89.0/7.0)
+Stress Level = High
+|   Sugar Consumption = Low
+|   |   Age <= 74
+|   |   |   Diabetes = No
+|   |   |   |   High LDL Cholesterol = No
+|   |   |   |   |   Alcohol Consumption = None: No (50.0/5.0)
+|   |   |   |   |   Alcohol Consumption = Low
+|   |   |   |   |   |   Triglyceride Level <= 325
+|   |   |   |   |   |   |   Family Heart Disease = No: No (23.0/1.0)
+|   |   |   |   |   |   |   Family Heart Disease = Yes
+|   |   |   |   |   |   |   |   Homocysteine Level <= 16.881087
+|   |   |   |   |   |   |   |   |   Age <= 38: No (3.0)
+|   |   |   |   |   |   |   |   |   Age > 38
+|   |   |   |   |   |   |   |   |   |   Exercise Habits = Low: Yes (0.0)
+|   |   |   |   |   |   |   |   |   |   Exercise Habits = Medium
+|   |   |   |   |   |   |   |   |   |   |   Low HDL Cholesterol = No: No (2.0)
+|   |   |   |   |   |   |   |   |   |   |   Low HDL Cholesterol = Yes: Yes (2.0)
+|   |   |   |   |   |   |   |   |   |   Exercise Habits = High: Yes (3.0)
+|   |   |   |   |   |   |   |   Homocysteine Level > 16.881087: No (10.0)
+|   |   |   |   |   |   Triglyceride Level > 325
+|   |   |   |   |   |   |   Cholesterol Level <= 206: No (3.0/1.0)
+|   |   |   |   |   |   |   Cholesterol Level > 206: Yes (5.0)
+|   |   |   |   |   Alcohol Consumption = Medium: No (56.0/6.0)
+|   |   |   |   |   Alcohol Consumption = High
+|   |   |   |   |   |   BMI <= 35.22612
+|   |   |   |   |   |   |   Family Heart Disease = No
+|   |   |   |   |   |   |   |   Sleep Hours <= 7.087199
+|   |   |   |   |   |   |   |   |   Gender = Male
+|   |   |   |   |   |   |   |   |   |   Cholesterol Level <= 244: No (4.0)
+|   |   |   |   |   |   |   |   |   |   Cholesterol Level > 244: Yes (4.0/1.0)
+|   |   |   |   |   |   |   |   |   Gender = Female: Yes (3.0)
+|   |   |   |   |   |   |   |   Sleep Hours > 7.087199: No (9.0)
+|   |   |   |   |   |   |   Family Heart Disease = Yes: No (22.0/1.0)
+|   |   |   |   |   |   BMI > 35.22612: Yes (6.0)
+|   |   |   |   High LDL Cholesterol = Yes
+|   |   |   |   |   Exercise Habits = Low: No (77.0/11.0)
+|   |   |   |   |   Exercise Habits = Medium
+|   |   |   |   |   |   Family Heart Disease = No
+|   |   |   |   |   |   |   Sleep Hours <= 6.37719: No (19.0/2.0)
+|   |   |   |   |   |   |   Sleep Hours > 6.37719
+|   |   |   |   |   |   |   |   Low HDL Cholesterol = No: Yes (7.0/2.0)
+|   |   |   |   |   |   |   |   Low HDL Cholesterol = Yes
+|   |   |   |   |   |   |   |   |   Gender = Male: No (5.0/1.0)
+|   |   |   |   |   |   |   |   |   Gender = Female
+|   |   |   |   |   |   |   |   |   |   Fasting Blood Sugar <= 123: Yes (3.0)
+|   |   |   |   |   |   |   |   |   |   Fasting Blood Sugar > 123: No (2.0)
+|   |   |   |   |   |   Family Heart Disease = Yes: No (31.0/6.0)
+|   |   |   |   |   Exercise Habits = High
+|   |   |   |   |   |   Alcohol Consumption = None
+|   |   |   |   |   |   |   Sleep Hours <= 6.788671: No (5.0)
+|   |   |   |   |   |   |   Sleep Hours > 6.788671: Yes (9.0/1.0)
+|   |   |   |   |   |   Alcohol Consumption = Low
+|   |   |   |   |   |   |   Triglyceride Level <= 273: No (8.0)
+|   |   |   |   |   |   |   Triglyceride Level > 273
+|   |   |   |   |   |   |   |   Fasting Blood Sugar <= 107: Yes (5.0)
+|   |   |   |   |   |   |   |   Fasting Blood Sugar > 107
+|   |   |   |   |   |   |   |   |   Fasting Blood Sugar <= 126: No (5.0)
+|   |   |   |   |   |   |   |   |   Fasting Blood Sugar > 126: Yes (2.0)
+|   |   |   |   |   |   Alcohol Consumption = Medium
+|   |   |   |   |   |   |   Sleep Hours <= 9.216353: No (15.0/1.0)
+|   |   |   |   |   |   |   Sleep Hours > 9.216353: Yes (2.0)
+|   |   |   |   |   |   Alcohol Consumption = High: No (10.0/2.0)
+|   |   |   Diabetes = Yes
+|   |   |   |   High Blood Pressure = No
+|   |   |   |   |   Alcohol Consumption = None
+|   |   |   |   |   |   Family Heart Disease = No
+|   |   |   |   |   |   |   Low HDL Cholesterol = No
+|   |   |   |   |   |   |   |   Age <= 35: Yes (5.0/1.0)
+|   |   |   |   |   |   |   |   Age > 35: No (12.0/1.0)
+|   |   |   |   |   |   |   Low HDL Cholesterol = Yes
+|   |   |   |   |   |   |   |   Fasting Blood Sugar <= 117: Yes (5.0)
+|   |   |   |   |   |   |   |   Fasting Blood Sugar > 117
+|   |   |   |   |   |   |   |   |   CRP Level <= 6.227637: Yes (2.0)
+|   |   |   |   |   |   |   |   |   CRP Level > 6.227637: No (6.0)
+|   |   |   |   |   |   Family Heart Disease = Yes
+|   |   |   |   |   |   |   Low HDL Cholesterol = No
+|   |   |   |   |   |   |   |   Fasting Blood Sugar <= 144
+|   |   |   |   |   |   |   |   |   Cholesterol Level <= 205
+|   |   |   |   |   |   |   |   |   |   BMI <= 25.063508: No (2.0)
+|   |   |   |   |   |   |   |   |   |   BMI > 25.063508: Yes (3.0)
+|   |   |   |   |   |   |   |   |   Cholesterol Level > 205: No (8.0)
+|   |   |   |   |   |   |   |   Fasting Blood Sugar > 144: Yes (3.0)
+|   |   |   |   |   |   |   Low HDL Cholesterol = Yes: No (9.0/1.0)
+|   |   |   |   |   Alcohol Consumption = Low: No (41.0/5.0)
+|   |   |   |   |   Alcohol Consumption = Medium
+|   |   |   |   |   |   Fasting Blood Sugar <= 139
+|   |   |   |   |   |   |   Exercise Habits = Low
+|   |   |   |   |   |   |   |   BMI <= 21.277104: Yes (2.0)
+|   |   |   |   |   |   |   |   BMI > 21.277104: No (10.0/1.0)
+|   |   |   |   |   |   |   Exercise Habits = Medium
+|   |   |   |   |   |   |   |   Cholesterol Level <= 284: No (14.0/1.0)
+|   |   |   |   |   |   |   |   Cholesterol Level > 284: Yes (2.0)
+|   |   |   |   |   |   |   Exercise Habits = High
+|   |   |   |   |   |   |   |   Triglyceride Level <= 235: No (6.0/1.0)
+|   |   |   |   |   |   |   |   Triglyceride Level > 235: Yes (5.0)
+|   |   |   |   |   |   Fasting Blood Sugar > 139: No (15.0)
+|   |   |   |   |   Alcohol Consumption = High: No (39.0/5.0)
+|   |   |   |   High Blood Pressure = Yes
+|   |   |   |   |   High LDL Cholesterol = No
+|   |   |   |   |   |   Smoking = No
+|   |   |   |   |   |   |   Family Heart Disease = No
+|   |   |   |   |   |   |   |   Blood Pressure <= 133
+|   |   |   |   |   |   |   |   |   CRP Level <= 6.874352
+|   |   |   |   |   |   |   |   |   |   Blood Pressure <= 131: No (5.0)
+|   |   |   |   |   |   |   |   |   |   Blood Pressure > 131: Yes (2.0)
+|   |   |   |   |   |   |   |   |   CRP Level > 6.874352: Yes (3.0)
+|   |   |   |   |   |   |   |   Blood Pressure > 133: No (16.0)
+|   |   |   |   |   |   |   Family Heart Disease = Yes
+|   |   |   |   |   |   |   |   CRP Level <= 8.687014: Yes (12.0/3.0)
+|   |   |   |   |   |   |   |   CRP Level > 8.687014: No (10.0)
+|   |   |   |   |   |   Smoking = Yes
+|   |   |   |   |   |   |   Alcohol Consumption = None
+|   |   |   |   |   |   |   |   Age <= 26: Yes (2.0)
+|   |   |   |   |   |   |   |   Age > 26: No (8.0)
+|   |   |   |   |   |   |   Alcohol Consumption = Low
+|   |   |   |   |   |   |   |   Homocysteine Level <= 9.742546: Yes (4.0)
+|   |   |   |   |   |   |   |   Homocysteine Level > 9.742546: No (15.0/3.0)
+|   |   |   |   |   |   |   Alcohol Consumption = Medium
+|   |   |   |   |   |   |   |   Age <= 42: Yes (5.0)
+|   |   |   |   |   |   |   |   Age > 42
+|   |   |   |   |   |   |   |   |   Gender = Male: Yes (4.0/1.0)
+|   |   |   |   |   |   |   |   |   Gender = Female: No (5.0)
+|   |   |   |   |   |   |   Alcohol Consumption = High
+|   |   |   |   |   |   |   |   Exercise Habits = Low: No (5.0/1.0)
+|   |   |   |   |   |   |   |   Exercise Habits = Medium: Yes (4.0/1.0)
+|   |   |   |   |   |   |   |   Exercise Habits = High
+|   |   |   |   |   |   |   |   |   Age <= 29: No (3.0/1.0)
+|   |   |   |   |   |   |   |   |   Age > 29: Yes (2.0)
+|   |   |   |   |   High LDL Cholesterol = Yes
+|   |   |   |   |   |   Exercise Habits = Low
+|   |   |   |   |   |   |   Family Heart Disease = No: No (12.0/2.0)
+|   |   |   |   |   |   |   Family Heart Disease = Yes
+|   |   |   |   |   |   |   |   Cholesterol Level <= 210: No (3.0)
+|   |   |   |   |   |   |   |   Cholesterol Level > 210: Yes (7.0/1.0)
+|   |   |   |   |   |   Exercise Habits = Medium
+|   |   |   |   |   |   |   Alcohol Consumption = None
+|   |   |   |   |   |   |   |   Age <= 32: No (3.0)
+|   |   |   |   |   |   |   |   Age > 32
+|   |   |   |   |   |   |   |   |   Sleep Hours <= 7.185027: Yes (4.0)
+|   |   |   |   |   |   |   |   |   Sleep Hours > 7.185027: No (2.0)
+|   |   |   |   |   |   |   Alcohol Consumption = Low
+|   |   |   |   |   |   |   |   Gender = Male
+|   |   |   |   |   |   |   |   |   Family Heart Disease = No: Yes (2.0)
+|   |   |   |   |   |   |   |   |   Family Heart Disease = Yes: No (2.0)
+|   |   |   |   |   |   |   |   Gender = Female: No (5.0)
+|   |   |   |   |   |   |   Alcohol Consumption = Medium: No (7.0)
+|   |   |   |   |   |   |   Alcohol Consumption = High
+|   |   |   |   |   |   |   |   Fasting Blood Sugar <= 104: Yes (3.0)
+|   |   |   |   |   |   |   |   Fasting Blood Sugar > 104: No (8.0)
+|   |   |   |   |   |   Exercise Habits = High: No (32.0/4.0)
+|   |   Age > 74: No (103.0/8.0)
+|   Sugar Consumption = Medium
+|   |   Low HDL Cholesterol = No
+|   |   |   Exercise Habits = Low
+|   |   |   |   Alcohol Consumption = None
+|   |   |   |   |   Gender = Male
+|   |   |   |   |   |   Smoking = No: No (10.0)
+|   |   |   |   |   |   Smoking = Yes
+|   |   |   |   |   |   |   Triglyceride Level <= 272
+|   |   |   |   |   |   |   |   Triglyceride Level <= 225: No (2.0)
+|   |   |   |   |   |   |   |   Triglyceride Level > 225: Yes (3.0)
+|   |   |   |   |   |   |   Triglyceride Level > 272: No (7.0)
+|   |   |   |   |   Gender = Female
+|   |   |   |   |   |   Smoking = No: Yes (4.0)
+|   |   |   |   |   |   Smoking = Yes: No (10.0/1.0)
+|   |   |   |   Alcohol Consumption = Low
+|   |   |   |   |   Family Heart Disease = No
+|   |   |   |   |   |   Diabetes = No
+|   |   |   |   |   |   |   Age <= 57: No (8.0)
+|   |   |   |   |   |   |   Age > 57
+|   |   |   |   |   |   |   |   Cholesterol Level <= 182: No (2.0)
+|   |   |   |   |   |   |   |   Cholesterol Level > 182: Yes (4.0)
+|   |   |   |   |   |   Diabetes = Yes
+|   |   |   |   |   |   |   Cholesterol Level <= 199: No (3.0)
+|   |   |   |   |   |   |   Cholesterol Level > 199
+|   |   |   |   |   |   |   |   Age <= 53: Yes (3.0)
+|   |   |   |   |   |   |   |   Age > 53: No (3.0/1.0)
+|   |   |   |   |   Family Heart Disease = Yes
+|   |   |   |   |   |   High Blood Pressure = No
+|   |   |   |   |   |   |   Fasting Blood Sugar <= 120.051992: Yes (2.0)
+|   |   |   |   |   |   |   Fasting Blood Sugar > 120.051992: No (7.0)
+|   |   |   |   |   |   High Blood Pressure = Yes: No (8.0)
+|   |   |   |   Alcohol Consumption = Medium
+|   |   |   |   |   Fasting Blood Sugar <= 152: No (29.0)
+|   |   |   |   |   Fasting Blood Sugar > 152: Yes (3.0/1.0)
+|   |   |   |   Alcohol Consumption = High
+|   |   |   |   |   BMI <= 26.19002: No (10.0)
+|   |   |   |   |   BMI > 26.19002
+|   |   |   |   |   |   Age <= 42: Yes (4.0)
+|   |   |   |   |   |   Age > 42
+|   |   |   |   |   |   |   Blood Pressure <= 174: No (12.0/1.0)
+|   |   |   |   |   |   |   Blood Pressure > 174: Yes (3.0)
+|   |   |   Exercise Habits = Medium: No (151.0/21.0)
+|   |   |   Exercise Habits = High
+|   |   |   |   Alcohol Consumption = None
+|   |   |   |   |   Gender = Male
+|   |   |   |   |   |   BMI <= 36.437921
+|   |   |   |   |   |   |   Blood Pressure <= 148
+|   |   |   |   |   |   |   |   Sleep Hours <= 8.1232: No (6.0/1.0)
+|   |   |   |   |   |   |   |   Sleep Hours > 8.1232: Yes (5.0)
+|   |   |   |   |   |   |   Blood Pressure > 148: No (11.0)
+|   |   |   |   |   |   BMI > 36.437921: Yes (3.0)
+|   |   |   |   |   Gender = Female
+|   |   |   |   |   |   Triglyceride Level <= 384: No (18.0)
+|   |   |   |   |   |   Triglyceride Level > 384: Yes (2.0)
+|   |   |   |   Alcohol Consumption = Low
+|   |   |   |   |   Age <= 30: Yes (3.0)
+|   |   |   |   |   Age > 30
+|   |   |   |   |   |   Diabetes = No: No (9.0)
+|   |   |   |   |   |   Diabetes = Yes
+|   |   |   |   |   |   |   Gender = Male: Yes (5.0/1.0)
+|   |   |   |   |   |   |   Gender = Female: No (10.0/1.0)
+|   |   |   |   Alcohol Consumption = Medium
+|   |   |   |   |   Fasting Blood Sugar <= 81: Yes (3.0)
+|   |   |   |   |   Fasting Blood Sugar > 81
+|   |   |   |   |   |   Age <= 66
+|   |   |   |   |   |   |   High Blood Pressure = No
+|   |   |   |   |   |   |   |   Blood Pressure <= 133: Yes (3.0/1.0)
+|   |   |   |   |   |   |   |   Blood Pressure > 133: No (6.0)
+|   |   |   |   |   |   |   High Blood Pressure = Yes
+|   |   |   |   |   |   |   |   High LDL Cholesterol = No: Yes (2.0)
+|   |   |   |   |   |   |   |   High LDL Cholesterol = Yes
+|   |   |   |   |   |   |   |   |   Age <= 49.44723: No (6.0/1.0)
+|   |   |   |   |   |   |   |   |   Age > 49.44723: Yes (2.0)
+|   |   |   |   |   |   Age > 66: No (13.0)
+|   |   |   |   Alcohol Consumption = High: No (26.0/2.0)
+|   |   Low HDL Cholesterol = Yes
+|   |   |   Smoking = No: No (187.0/21.0)
+|   |   |   Smoking = Yes
+|   |   |   |   Age <= 59: No (144.0/16.0)
+|   |   |   |   Age > 59
+|   |   |   |   |   Exercise Habits = Low
+|   |   |   |   |   |   Triglyceride Level <= 332: No (21.0/2.0)
+|   |   |   |   |   |   Triglyceride Level > 332: Yes (5.0)
+|   |   |   |   |   Exercise Habits = Medium
+|   |   |   |   |   |   Homocysteine Level <= 15.486222
+|   |   |   |   |   |   |   Family Heart Disease = No
+|   |   |   |   |   |   |   |   Gender = Male: No (4.0)
+|   |   |   |   |   |   |   |   Gender = Female: Yes (4.0/1.0)
+|   |   |   |   |   |   |   Family Heart Disease = Yes: Yes (7.0/1.0)
+|   |   |   |   |   |   Homocysteine Level > 15.486222: No (7.0)
+|   |   |   |   |   Exercise Habits = High
+|   |   |   |   |   |   Homocysteine Level <= 19.309074
+|   |   |   |   |   |   |   Gender = Male
+|   |   |   |   |   |   |   |   Age <= 77: No (10.0/1.0)
+|   |   |   |   |   |   |   |   Age > 77: Yes (2.0)
+|   |   |   |   |   |   |   Gender = Female: No (12.0)
+|   |   |   |   |   |   Homocysteine Level > 19.309074: Yes (2.0)
+|   Sugar Consumption = High
+|   |   Exercise Habits = Low
+|   |   |   Low HDL Cholesterol = No
+|   |   |   |   Smoking = No
+|   |   |   |   |   Alcohol Consumption = None
+|   |   |   |   |   |   Sleep Hours <= 7.302411
+|   |   |   |   |   |   |   Sleep Hours <= 6.14726: No (2.0)
+|   |   |   |   |   |   |   Sleep Hours > 6.14726: Yes (4.0)
+|   |   |   |   |   |   Sleep Hours > 7.302411: No (10.0)
+|   |   |   |   |   Alcohol Consumption = Low
+|   |   |   |   |   |   Blood Pressure <= 136
+|   |   |   |   |   |   |   Homocysteine Level <= 8.834992: No (2.0)
+|   |   |   |   |   |   |   Homocysteine Level > 8.834992: Yes (6.0)
+|   |   |   |   |   |   Blood Pressure > 136
+|   |   |   |   |   |   |   Blood Pressure <= 173: No (13.0)
+|   |   |   |   |   |   |   Blood Pressure > 173: Yes (2.0)
+|   |   |   |   |   Alcohol Consumption = Medium
+|   |   |   |   |   |   Cholesterol Level <= 186
+|   |   |   |   |   |   |   High Blood Pressure = No: No (4.0/1.0)
+|   |   |   |   |   |   |   High Blood Pressure = Yes: Yes (3.0)
+|   |   |   |   |   |   Cholesterol Level > 186: No (8.0)
+|   |   |   |   |   Alcohol Consumption = High: No (21.0/3.0)
+|   |   |   |   Smoking = Yes
+|   |   |   |   |   Homocysteine Level <= 19.117006
+|   |   |   |   |   |   CRP Level <= 1.843644
+|   |   |   |   |   |   |   CRP Level <= 1.360632: No (5.0)
+|   |   |   |   |   |   |   CRP Level > 1.360632: Yes (2.0)
+|   |   |   |   |   |   CRP Level > 1.843644: No (62.0)
+|   |   |   |   |   Homocysteine Level > 19.117006
+|   |   |   |   |   |   Sleep Hours <= 7.57935: Yes (3.0)
+|   |   |   |   |   |   Sleep Hours > 7.57935: No (3.0)
+|   |   |   Low HDL Cholesterol = Yes
+|   |   |   |   Age <= 44
+|   |   |   |   |   Alcohol Consumption = None
+|   |   |   |   |   |   Diabetes = No: No (7.0/1.0)
+|   |   |   |   |   |   Diabetes = Yes
+|   |   |   |   |   |   |   Age <= 26: Yes (4.0)
+|   |   |   |   |   |   |   Age > 26: No (2.0)
+|   |   |   |   |   Alcohol Consumption = Low
+|   |   |   |   |   |   Gender = Male: Yes (6.0)
+|   |   |   |   |   |   Gender = Female
+|   |   |   |   |   |   |   High LDL Cholesterol = No
+|   |   |   |   |   |   |   |   High Blood Pressure = No
+|   |   |   |   |   |   |   |   |   Triglyceride Level <= 313: No (2.0)
+|   |   |   |   |   |   |   |   |   Triglyceride Level > 313: Yes (2.0)
+|   |   |   |   |   |   |   |   High Blood Pressure = Yes: Yes (3.0)
+|   |   |   |   |   |   |   High LDL Cholesterol = Yes: No (2.0)
+|   |   |   |   |   Alcohol Consumption = Medium
+|   |   |   |   |   |   Family Heart Disease = No
+|   |   |   |   |   |   |   CRP Level <= 1.904042: No (3.0)
+|   |   |   |   |   |   |   CRP Level > 1.904042: Yes (5.0/1.0)
+|   |   |   |   |   |   Family Heart Disease = Yes: No (8.0/1.0)
+|   |   |   |   |   Alcohol Consumption = High
+|   |   |   |   |   |   CRP Level <= 12.762658: No (8.0)
+|   |   |   |   |   |   CRP Level > 12.762658: Yes (2.0)
+|   |   |   |   Age > 44: No (82.0/13.0)
+|   |   Exercise Habits = Medium
+|   |   |   Family Heart Disease = No
+|   |   |   |   Low HDL Cholesterol = No
+|   |   |   |   |   BMI <= 32.43267
+|   |   |   |   |   |   CRP Level <= 6.58404: No (20.0/1.0)
+|   |   |   |   |   |   CRP Level > 6.58404
+|   |   |   |   |   |   |   Alcohol Consumption = None
+|   |   |   |   |   |   |   |   BMI <= 27.638647: No (5.0/1.0)
+|   |   |   |   |   |   |   |   BMI > 27.638647: Yes (4.0)
+|   |   |   |   |   |   |   Alcohol Consumption = Low
+|   |   |   |   |   |   |   |   High Blood Pressure = No: Yes (3.0)
+|   |   |   |   |   |   |   |   High Blood Pressure = Yes
+|   |   |   |   |   |   |   |   |   Fasting Blood Sugar <= 123: No (5.0)
+|   |   |   |   |   |   |   |   |   Fasting Blood Sugar > 123: Yes (2.0)
+|   |   |   |   |   |   |   Alcohol Consumption = Medium: No (5.0/1.0)
+|   |   |   |   |   |   |   Alcohol Consumption = High
+|   |   |   |   |   |   |   |   Sleep Hours <= 5.049426: Yes (3.0)
+|   |   |   |   |   |   |   |   Sleep Hours > 5.049426: No (10.0/1.0)
+|   |   |   |   |   BMI > 32.43267: No (21.0)
+|   |   |   |   Low HDL Cholesterol = Yes
+|   |   |   |   |   High Blood Pressure = No
+|   |   |   |   |   |   Cholesterol Level <= 192
+|   |   |   |   |   |   |   High LDL Cholesterol = No: Yes (4.0)
+|   |   |   |   |   |   |   High LDL Cholesterol = Yes
+|   |   |   |   |   |   |   |   Age <= 43: Yes (2.0)
+|   |   |   |   |   |   |   |   Age > 43: No (2.0)
+|   |   |   |   |   |   Cholesterol Level > 192: No (28.0/5.0)
+|   |   |   |   |   High Blood Pressure = Yes: No (35.0/7.0)
+|   |   |   Family Heart Disease = Yes
+|   |   |   |   Diabetes = No: No (66.0/16.0)
+|   |   |   |   Diabetes = Yes
+|   |   |   |   |   Triglyceride Level <= 164: No (14.0)
+|   |   |   |   |   Triglyceride Level > 164
+|   |   |   |   |   |   BMI <= 37.377639
+|   |   |   |   |   |   |   Alcohol Consumption = None
+|   |   |   |   |   |   |   |   Age <= 50
+|   |   |   |   |   |   |   |   |   Triglyceride Level <= 220: No (2.0)
+|   |   |   |   |   |   |   |   |   Triglyceride Level > 220: Yes (6.0)
+|   |   |   |   |   |   |   |   Age > 50: No (8.0)
+|   |   |   |   |   |   |   Alcohol Consumption = Low
+|   |   |   |   |   |   |   |   Blood Pressure <= 129: Yes (2.0)
+|   |   |   |   |   |   |   |   Blood Pressure > 129
+|   |   |   |   |   |   |   |   |   Blood Pressure <= 154: No (6.0)
+|   |   |   |   |   |   |   |   |   Blood Pressure > 154: Yes (3.0/1.0)
+|   |   |   |   |   |   |   Alcohol Consumption = Medium
+|   |   |   |   |   |   |   |   Cholesterol Level <= 208: Yes (5.0)
+|   |   |   |   |   |   |   |   Cholesterol Level > 208
+|   |   |   |   |   |   |   |   |   Gender = Male: No (4.0)
+|   |   |   |   |   |   |   |   |   Gender = Female
+|   |   |   |   |   |   |   |   |   |   Blood Pressure <= 166: Yes (2.0)
+|   |   |   |   |   |   |   |   |   |   Blood Pressure > 166: No (2.0)
+|   |   |   |   |   |   |   Alcohol Consumption = High
+|   |   |   |   |   |   |   |   Smoking = No
+|   |   |   |   |   |   |   |   |   Blood Pressure <= 166
+|   |   |   |   |   |   |   |   |   |   High LDL Cholesterol = No: Yes (3.0/1.0)
+|   |   |   |   |   |   |   |   |   |   High LDL Cholesterol = Yes: No (3.0)
+|   |   |   |   |   |   |   |   |   Blood Pressure > 166: Yes (4.0)
+|   |   |   |   |   |   |   |   Smoking = Yes
+|   |   |   |   |   |   |   |   |   CRP Level <= 3.877178: Yes (2.0)
+|   |   |   |   |   |   |   |   |   CRP Level > 3.877178: No (9.0/1.0)
+|   |   |   |   |   |   BMI > 37.377639: No (9.0)
+|   |   Exercise Habits = High
+|   |   |   Alcohol Consumption = None
+|   |   |   |   Low HDL Cholesterol = No
+|   |   |   |   |   CRP Level <= 4.346873
+|   |   |   |   |   |   Sleep Hours <= 5.146214: No (3.0)
+|   |   |   |   |   |   Sleep Hours > 5.146214
+|   |   |   |   |   |   |   Diabetes = No: Yes (4.0)
+|   |   |   |   |   |   |   Diabetes = Yes
+|   |   |   |   |   |   |   |   CRP Level <= 0.811872: Yes (4.0)
+|   |   |   |   |   |   |   |   CRP Level > 0.811872: No (3.0)
+|   |   |   |   |   CRP Level > 4.346873: No (22.0/2.0)
+|   |   |   |   Low HDL Cholesterol = Yes
+|   |   |   |   |   Smoking = No: No (21.0/1.0)
+|   |   |   |   |   Smoking = Yes
+|   |   |   |   |   |   BMI <= 18.880057: Yes (2.0)
+|   |   |   |   |   |   BMI > 18.880057
+|   |   |   |   |   |   |   Sleep Hours <= 8.286986: No (10.0)
+|   |   |   |   |   |   |   Sleep Hours > 8.286986
+|   |   |   |   |   |   |   |   BMI <= 24.144343: No (3.0)
+|   |   |   |   |   |   |   |   BMI > 24.144343: Yes (4.0/1.0)
+|   |   |   Alcohol Consumption = Low: No (82.0/12.0)
+|   |   |   Alcohol Consumption = Medium
+|   |   |   |   Cholesterol Level <= 161: Yes (5.0/1.0)
+|   |   |   |   Cholesterol Level > 161: No (71.0/8.0)
+|   |   |   Alcohol Consumption = High
+|   |   |   |   Fasting Blood Sugar <= 107: No (26.0)
+|   |   |   |   Fasting Blood Sugar > 107
+|   |   |   |   |   Low HDL Cholesterol = No
+|   |   |   |   |   |   BMI <= 35.927869
+|   |   |   |   |   |   |   Smoking = No: No (6.0)
+|   |   |   |   |   |   |   Smoking = Yes
+|   |   |   |   |   |   |   |   Age <= 54: No (7.0)
+|   |   |   |   |   |   |   |   Age > 54: Yes (2.0)
+|   |   |   |   |   |   BMI > 35.927869: Yes (2.0)
+|   |   |   |   |   Low HDL Cholesterol = Yes
+|   |   |   |   |   |   Family Heart Disease = No
+|   |   |   |   |   |   |   Homocysteine Level <= 14.384848: No (5.0)
+|   |   |   |   |   |   |   Homocysteine Level > 14.384848: Yes (3.0/1.0)
+|   |   |   |   |   |   Family Heart Disease = Yes
+|   |   |   |   |   |   |   High LDL Cholesterol = No: Yes (9.0/1.0)
+|   |   |   |   |   |   |   High LDL Cholesterol = Yes
+|   |   |   |   |   |   |   |   CRP Level <= 3.167942: No (3.0)
+|   |   |   |   |   |   |   |   CRP Level > 3.167942: Yes (3.0)
+
+Number of Leaves  : 	519
+
+Size of the tree : 	964
+
