@@ -11,10 +11,6 @@ __pycache__/
 .vscode/
 *.iml
 .DS_Store
-# Generated models (regenerate by running the program)
-DECISIONTREE
 
-out/
-test_output/
-test_charts/
 test_step2/
+test_step3/

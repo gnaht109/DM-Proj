@@ -32,7 +32,21 @@ mvn exec:java -Dexec.mainClass=DataPreprocessor -Dexec.args="../../data/raw/hear
 NOTE: the build has not yet been tested by the PM. If `mvn` fails, tell the PM.
 
 ## Steps 2-4 (to be filled by Member B / C)
-Baseline: J48, model saved as `DECISIONTREE`. Evaluation: 10-fold CV, timing with `System.nanoTime()`.
+**Step 2 (Member B, done):** `Step2Classifier.java`, baseline J48. Saved model in `models/DECISIONTREE` (identical copy `DECISIONTREE.model`), evaluation in `results/step2/`, report `report/Step2_Report_MemberB.docx`.
+```
+java -cp "out;<weka.jar>" Step2Classifier data/processed/heart_disease_train.arff data/processed/heart_disease_test.arff <output_dir>
+```
+Baseline result on test: accuracy 73.0%, class Yes precision 0.190 / recall 0.108 / F1 0.137, AUC 0.501 (chance level; below the 80% majority baseline). Build 256 ms, predict 7.7 ms.
+
+**Known issue:** the model was serialized with Weka 3.9.7. Agree on one Weka version for the team (pom.xml uses 3.8.6) and regenerate the model with it.
+
+**Step 3 (Member C, done):** `Step3Improvement.java` trains and evaluates 4 models (RANDOMFOREST, BALANCED_RF, CLUSTER_FS_RF, SMO_STD) on the hold-out test set and with 10-fold CV (seed 42), with timings. Models are in `models/` (one copy each, no `.model` duplicate), results in `results/step3/`, report in `report/Step3_Report_MemberC.docx`.
+```
+java -cp "out;<weka.jar>" Step3Improvement data/processed/heart_disease_train.arff data/processed/heart_disease_test.arff data/processed/heart_disease_clean.arff <models_dir> <results_dir>
+```
+Result: no model is meaningfully better than chance (all AUC 0.500-0.525, noise level about +/-0.016). RANDOMFOREST and SMO_STD reach 80% accuracy only by predicting "No" for everyone. The PM corrected the report's timings (now taken from `results/step3/step3_metrics.csv`) and removed over-claims.
+
+**Step 4 (to do):** evaluate the Step 2 J48 baseline with the same 10-fold CV and timing so the comparison table is like for like; final comparison table, charts and remarks. Consider a cost-sensitive or threshold-adjusted model to improve Yes-recall.
 
 ## Team
 | Member | Role | Owns |

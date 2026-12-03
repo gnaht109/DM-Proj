@@ -1,0 +1,41 @@
+=== STEP 3: IMPROVEMENT MODELS EVALUATION (SEED=42) ===
+Train : C:\Users\THANG\Desktop\DM_project\code\java\..\..\data\processed\heart_disease_train.arff (8000 rows)
+Test  : C:\Users\THANG\Desktop\DM_project\code\java\..\..\data\processed\heart_disease_test.arff (2000 rows)
+Clean : C:\Users\THANG\Desktop\DM_project\code\java\..\..\data\processed\heart_disease_clean.arff (10000 rows)
+
+------------------------------------------------------------
+Model: RANDOMFOREST (Saved: models/RANDOMFOREST & models/RANDOMFOREST.model)
+  [Hold-out Test 2,000] Acc=80,00% | Yes-Prec=NaN | Yes-Rec=0,0000 | Yes-F1=NaN | Yes-AUC=0,5246 | Train=2536,20 ms | Pred=134,59 ms
+  [10-Fold CV 10,000]   Acc=79,99% | Yes-Prec=0,0000 | Yes-Rec=0,0000 | Yes-F1=0,0000 | Yes-AUC=0,5116 | CV=24474,86 ms
+  Confusion Matrix (Test Set)
+    a    b   <-- classified as
+ 1600    0 |    a = No
+  400    0 |    b = Yes
+
+------------------------------------------------------------
+Model: BALANCED_RF (Saved: models/BALANCED_RF & models/BALANCED_RF.model)
+  [Hold-out Test 2,000] Acc=79,40% | Yes-Prec=0,3000 | Yes-Rec=0,0225 | Yes-F1=0,0419 | Yes-AUC=0,5170 | Train=1699,76 ms | Pred=132,18 ms
+  [10-Fold CV 10,000]   Acc=79,29% | Yes-Prec=0,1913 | Yes-Rec=0,0110 | Yes-F1=0,0208 | Yes-AUC=0,5141 | CV=24464,91 ms
+  Confusion Matrix (Test Set)
+    a    b   <-- classified as
+ 1579   21 |    a = No
+  391    9 |    b = Yes
+
+------------------------------------------------------------
+Model: CLUSTER_FS_RF (Saved: models/CLUSTER_FS_RF & models/CLUSTER_FS_RF.model)
+  [Hold-out Test 2,000] Acc=74,80% | Yes-Prec=0,1977 | Yes-Rec=0,0850 | Yes-F1=0,1189 | Yes-AUC=0,5030 | Train=1032,43 ms | Pred=151,16 ms
+  [10-Fold CV 10,000]   Acc=75,00% | Yes-Prec=0,2222 | Yes-Rec=0,1000 | Yes-F1=0,1379 | Yes-AUC=0,5077 | CV=17467,34 ms
+  Confusion Matrix (Test Set)
+    a    b   <-- classified as
+ 1462  138 |    a = No
+  366   34 |    b = Yes
+
+------------------------------------------------------------
+Model: SMO_STD (Saved: models/SMO_STD & models/SMO_STD.model)
+  [Hold-out Test 2,000] Acc=80,00% | Yes-Prec=NaN | Yes-Rec=0,0000 | Yes-F1=NaN | Yes-AUC=0,5000 | Train=3285,36 ms | Pred=4,95 ms
+  [10-Fold CV 10,000]   Acc=80,00% | Yes-Prec=NaN | Yes-Rec=0,0000 | Yes-F1=NaN | Yes-AUC=0,5000 | CV=55054,07 ms
+  Confusion Matrix (Test Set)
+    a    b   <-- classified as
+ 1600    0 |    a = No
+  400    0 |    b = Yes
+
